@@ -1,8 +1,5 @@
 <a href="https://binuth.online">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-  <img alt="Binuth Jayamaha — Full-Stack & ML Systems Engineer" src="./assets/hero-light.svg" width="100%">
-</picture>
+<img alt="Binuth Jayamaha — Full-Stack & ML Systems Engineer" src="./assets/hero-dark.svg" width="100%">
 </a>
 
 [Portfolio](https://binuth.online) · [LinkedIn](https://www.linkedin.com/in/binuth-nenuka-407321374)
@@ -39,10 +36,7 @@ University of Bedfordshire, UK
 
 Exploring agentic systems, intelligent automation and reliable software architectures.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/binuth-eep/binuth-eep/output/snake-dark.svg">
-  <img alt="Contribution snake" src="https://raw.githubusercontent.com/binuth-eep/binuth-eep/output/snake.svg" width="100%">
-</picture>
+<img alt="Contribution snake" src="https://raw.githubusercontent.com/binuth-eep/binuth-eep/output/snake-dark.svg" width="100%">
 
 ---
 
