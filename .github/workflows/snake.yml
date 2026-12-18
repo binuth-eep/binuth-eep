@@ -15,8 +15,8 @@ jobs:
         with:
           github_user_name: binuth-eep
           outputs: |
-            dist/snake.svg?color_snake=%23ff7210&color_dots=%23eeeaeb,%23d5eeee,%2343abae,%230d9ca4,%23086d74
-            dist/snake-dark.svg?palette=github-dark&color_snake=%23fcbb15&color_dots=%23242a33,%23173f43,%2343abae,%230d9ca4,%2353c8cb
+            dist/snake.svg?color_snake=%23ff7210&color_dots=%23e2e5e7,%2343abae,%230d9ca4,%23fcbb15,%23ff7210
+            dist/snake-dark.svg?palette=github-dark&color_snake=%23fcbb15&color_dots=%23242a33,%2343abae,%230d9ca4,%23fcbb15,%23ff7210
       - name: Preserve original contribution calendar
         run: |
           python - <<'PY'
