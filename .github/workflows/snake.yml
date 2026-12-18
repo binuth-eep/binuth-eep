@@ -1,0 +1,25 @@
+name: Generate contribution snake
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: binuth-eep
+          outputs: |
+            dist/snake.svg?color_snake=%23ff7210&color_dots=%23eeeaeb,%23d5eeee,%2343abae,%230d9ca4,%23086d74
+            dist/snake-dark.svg?palette=github-dark&color_snake=%23fcbb15&color_dots=%23242a33,%23173f43,%2343abae,%230d9ca4,%2353c8cb
+      - uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
