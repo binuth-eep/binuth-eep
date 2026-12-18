@@ -17,24 +17,6 @@ jobs:
           outputs: |
             dist/snake.svg?color_snake=%23ff7210&color_dots=%23e2e5e7,%2343abae,%230d9ca4,%23fcbb15,%23ff7210
             dist/snake-dark.svg?palette=github-dark&color_snake=%23fcbb15&color_dots=%23242a33,%2343abae,%230d9ca4,%23fcbb15,%23ff7210
-      - name: Preserve original contribution calendar
-        run: |
-          python - <<'PY'
-          import re
-          from pathlib import Path
-          for suffix in ('', '-dark'):
-              source = Path('dist/snake'+suffix+'.svg').read_text()
-              style = re.search(r'<style>(.*?)</style>', source, re.S).group(1)
-              rules = re.findall(r'\.c\.(\w+)\{fill:var\(--(c\d)\)', style)
-              colors = dict(re.findall(r'--(c\d|ce):([^;}]+)', style))
-              levels = dict(rules)
-              cells = re.findall(r'<rect class="c(?: (\w+))?" x="([^"]+)" y="([^"]+)"[^>]*/>', source)
-              assert len(cells) >= 350 and levels
-              dots = ''.join(f'<rect x="{x}" y="{y}" width="12" height="12" rx="2" fill="{colors[levels.get(k,"ce")]}"/>' for k,x,y in cells)
-              ink = '#a8adb5' if suffix else '#5f6368'
-              svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -26 864 150"><text x="2" y="-8" font-family="Arial" font-size="13" fill="{ink}">GitHub contributions · past year</text>{dots}</svg>'
-              Path('dist/calendar'+suffix+'.svg').write_text(svg)
-          PY
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
